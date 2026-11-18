@@ -36,6 +36,43 @@ class ConsultaInadimplentes(ctk.CTkFrame):
         )
         descricao.pack(anchor="w", pady=(0, 15))
 
+        # Área de busca
+        busca = ctk.CTkFrame(
+            self,
+            fg_color="transparent"
+        )
+        busca.pack(fill="x", pady=10)
+
+        self.pesquisa = ctk.CTkEntry(
+            busca,
+            placeholder_text="Buscar por nome, CPF ou telefone...",
+            height=38
+        )
+        self.pesquisa.pack(
+            side="left",
+            fill="x",
+            expand=True,
+            padx=(0, 10)
+        )
+
+        ctk.CTkButton(
+            busca,
+            text="Pesquisar",
+            width=110,
+            height=38,
+            command=self.consultar
+        ).pack(side="left")
+
+        ctk.CTkButton(
+            busca,
+            text="Limpar",
+            width=90,
+            height=38,
+            fg_color="gray",
+            hover_color="#555555",
+            command=self.limpar
+        ).pack(side="left", padx=(10, 0))
+
         # Resumo geral
         self.resumo = ctk.CTkLabel(
             self,
@@ -44,7 +81,7 @@ class ConsultaInadimplentes(ctk.CTkFrame):
         )
         self.resumo.pack(anchor="w", pady=10)
 
-        # Área de resultados
+        # Resultados
         self.resultados = ctk.CTkScrollableFrame(
             self,
             label_text="Relatório de inadimplência"
@@ -55,7 +92,6 @@ class ConsultaInadimplentes(ctk.CTkFrame):
             pady=10
         )
 
-        # Botão atualizar
         ctk.CTkButton(
             self,
             text="Atualizar consulta",
@@ -103,20 +139,6 @@ class ConsultaInadimplentes(ctk.CTkFrame):
             cursor.execute(consulta)
             mensalidades = cursor.fetchall()
 
-            if not mensalidades:
-
-                self.resumo.configure(
-                    text="Nenhum cliente inadimplente no momento."
-                )
-
-                ctk.CTkLabel(
-                    self.resultados,
-                    text="Não existem mensalidades vencidas e não pagas.",
-                    font=("Arial", 14)
-                ).pack(pady=25)
-
-                return
-
             # Agrupar mensalidades por cliente
             clientes = {}
 
@@ -142,7 +164,36 @@ class ConsultaInadimplentes(ctk.CTkFrame):
                     mensalidade["valor"]
                 )
 
-            # Calcular resumo geral
+            # Aplicar busca por nome, CPF ou telefone
+            termo = self.pesquisa.get().strip().lower()
+
+            if termo:
+
+                clientes = {
+                    id_cliente: cliente
+                    for id_cliente, cliente in clientes.items()
+                    if (
+                        termo in cliente["nome"].lower()
+                        or termo in cliente["cpf"].lower()
+                        or termo in cliente["telefone"].lower()
+                    )
+                }
+
+            if not clientes:
+
+                self.resumo.configure(
+                    text="Nenhum cliente inadimplente encontrado."
+                )
+
+                ctk.CTkLabel(
+                    self.resultados,
+                    text="Nenhum resultado para a pesquisa informada.",
+                    font=("Arial", 14)
+                ).pack(pady=25)
+
+                return
+
+            # Resumo geral dos resultados filtrados
             total_mensalidades = sum(
                 len(cliente["mensalidades"])
                 for cliente in clientes.values()
@@ -164,7 +215,7 @@ class ConsultaInadimplentes(ctk.CTkFrame):
                 )
             )
 
-            # Exibir cada cliente
+            # Exibir clientes
             for cliente in clientes.values():
 
                 card = ctk.CTkFrame(
@@ -177,7 +228,6 @@ class ConsultaInadimplentes(ctk.CTkFrame):
                     pady=8
                 )
 
-                # Dados do cliente
                 dados = (
                     f"Cliente: {cliente['nome']}\n"
                     f"CPF: {cliente['cpf']}\n"
@@ -206,7 +256,6 @@ class ConsultaInadimplentes(ctk.CTkFrame):
                     pady=5
                 )
 
-                # Listar mensalidades vencidas
                 for mensalidade in cliente["mensalidades"]:
 
                     referencia = mensalidade[
@@ -231,7 +280,6 @@ class ConsultaInadimplentes(ctk.CTkFrame):
                         pady=3
                     )
 
-                # Total devido pelo cliente
                 ctk.CTkLabel(
                     card,
                     text=(
@@ -268,8 +316,12 @@ class ConsultaInadimplentes(ctk.CTkFrame):
             if conexao is not None:
                 conexao.close()
 
+    def limpar(self):
 
-# Execução independente para teste
+        self.pesquisa.delete(0, "end")
+        self.consultar()
+
+
 if __name__ == "__main__":
 
     ctk.set_appearance_mode("light")
