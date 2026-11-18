@@ -1,0 +1,22 @@
+
+# Credenciais e configurações locais
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Dados locais e planilhas
+dados/entrada/*.xlsx
+dados/processados/
+*_backup.xlsx
+
+# Backups do banco
+database/backup*.sql
+
+# Arquivos temporários
+*.log
+.DS_Store
