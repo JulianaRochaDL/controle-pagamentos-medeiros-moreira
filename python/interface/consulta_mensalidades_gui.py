@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -203,12 +202,35 @@ class ConsultaMensalidades(ctk.CTkFrame):
                 if m["situacao"] == "Vencido"
             )
 
+            # Soma dos valores por situação
+            valor_pendente = sum(
+                (m["valor"] or 0) for m in mensalidades
+                if m["situacao"] == "Pendente"
+            )
+
+            valor_vencido = sum(
+                (m["valor"] or 0) for m in mensalidades
+                if m["situacao"] == "Vencido"
+            )
+
+            valor_pago = sum(
+                (m["valor_pago"] or 0) for m in mensalidades
+                if m["situacao"] == "Pago"
+            )
+
+            valor_total = sum(
+                (m["valor"] or 0) for m in mensalidades
+            )
+
+            def moeda(valor):
+                return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
             self.resumo.configure(
                 text=(
-                    f"Total: {total}    |    "
-                    f"Pagas: {pagas}    |    "
-                    f"Pendentes: {pendentes}    |    "
-                    f"Vencidas: {vencidas}"
+                    f"Total: {total} ({moeda(valor_total)})    |    "
+                    f"Pagas: {pagas} ({moeda(valor_pago)})    |    "
+                    f"Pendentes: {pendentes} ({moeda(valor_pendente)})    |    "
+                    f"Vencidas: {vencidas} ({moeda(valor_vencido)})"
                 )
             )
 
