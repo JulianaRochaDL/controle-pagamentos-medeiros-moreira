@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 from tkinter import messagebox
 from decimal import Decimal
@@ -14,7 +13,7 @@ from conexao import conectar
 
 
 # Configurações visuais
-ctk.set_appearance_mode("light")
+ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
 
@@ -26,42 +25,62 @@ class HistoricoFinanceiroGUI(ctk.CTk):
         self.title("Histórico Financeiro | Medeiros e Moreira")
         self.geometry("950x700")
         self.minsize(800, 550)
+        self.configure(fg_color="#111827")
 
         # Cabeçalho
         titulo = ctk.CTkLabel(
             self,
             text="Histórico Financeiro",
-            font=("Arial", 26, "bold")
+            font=("Arial", 26, "bold"),
+            text_color="#F1F5F9"
         )
         titulo.pack(anchor="w", padx=30, pady=(25, 5))
 
         descricao = ctk.CTkLabel(
             self,
-            text="Consulte o histórico financeiro individual de um cliente.",
-            font=("Arial", 14)
+            text="Consulte o histórico financeiro individual de um cliente",
+            font=("Arial", 14),
+            text_color="#A9B8CC"
         )
         descricao.pack(anchor="w", padx=30, pady=(0, 20))
 
         # Área de pesquisa
-        frame_busca = ctk.CTkFrame(self)
+        frame_busca = ctk.CTkFrame(
+            self,
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
+        )
         frame_busca.pack(fill="x", padx=30, pady=10)
 
         ctk.CTkLabel(
             frame_busca,
             text="CPF do cliente:",
-            font=("Arial", 14)
+            font=("Arial", 14),
+            text_color="#F1F5F9"
         ).pack(side="left", padx=(20, 10), pady=20)
 
         self.cpf = ctk.CTkEntry(
             frame_busca,
             width=200,
-            placeholder_text="Digite o CPF"
+            placeholder_text="Digite o CPF",
+            height=40,
+            fg_color="#293F5C",
+            border_color="#2C405B",
+            text_color="#F1F5F9",
+            placeholder_text_color="#A9B8CC"
         )
         self.cpf.pack(side="left", padx=5)
 
         botao_buscar = ctk.CTkButton(
             frame_busca,
             text="Buscar histórico",
+            height=40,
+            fg_color="#3478C5",
+            hover_color="#438DDC",
+            text_color="#FFFFFF",
+            font=("Arial", 13, "bold"),
             command=self.consultar
         )
         botao_buscar.pack(side="left", padx=15)
@@ -69,9 +88,11 @@ class HistoricoFinanceiroGUI(ctk.CTk):
         # Área de resultados com rolagem
         self.resultados = ctk.CTkScrollableFrame(
             self,
-            fg_color="transparent",
-            scrollbar_button_color="#3B8ED0",
-            scrollbar_button_hover_color="#36719F"
+            fg_color="#111827",
+            scrollbar_fg_color="#111827",
+            scrollbar_button_color="#2C405B",
+            scrollbar_button_hover_color="#3478C5",
+            corner_radius=10
         )
         self.resultados.pack(
             fill="both",
@@ -118,7 +139,7 @@ class HistoricoFinanceiroGUI(ctk.CTk):
 
         mensagem = ctk.CTkLabel(
             self.resultados,
-            text="Digite o CPF para consultar o histórico financeiro.",
+            text="Digite o CPF para consultar o histórico financeiro",
             font=("Arial", 16)
         )
         mensagem.pack(pady=40)
@@ -250,33 +271,40 @@ class HistoricoFinanceiroGUI(ctk.CTk):
         # Identificação do cliente
         frame_cliente = ctk.CTkFrame(
             self.resultados,
-            corner_radius=12
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
         )
         frame_cliente.pack(fill="x", padx=5, pady=10)
 
         ctk.CTkLabel(
             frame_cliente,
             text="DADOS DO CLIENTE",
-            font=("Arial", 15, "bold")
+            font=("Arial", 15, "bold"),
+            text_color="#F1F5F9"
         ).pack(anchor="w", padx=20, pady=(15, 5))
 
         ctk.CTkLabel(
             frame_cliente,
             text=f"Nome: {cliente['nome']}",
-            font=("Arial", 14)
+            font=("Arial", 14),
+            text_color="#F1F5F9"
         ).pack(anchor="w", padx=20, pady=5)
 
         ctk.CTkLabel(
             frame_cliente,
             text=f"CPF: {cliente['cpf']}",
-            font=("Arial", 14)
+            font=("Arial", 14),
+            text_color="#F1F5F9"
         ).pack(anchor="w", padx=20, pady=(5, 15))
 
         # Resumo financeiro
         titulo_resumo = ctk.CTkLabel(
             self.resultados,
             text="Resumo financeiro",
-            font=("Arial", 19, "bold")
+            font=("Arial", 19, "bold"),
+            text_color="#F1F5F9"
         )
         titulo_resumo.pack(anchor="w", padx=10, pady=(20, 5))
 
@@ -299,7 +327,10 @@ class HistoricoFinanceiroGUI(ctk.CTk):
 
             card = ctk.CTkFrame(
                 frame_resumo,
-                corner_radius=10
+                fg_color="#1C2B40",
+                corner_radius=12,
+                border_width=1,
+                border_color="#2C405B"
             )
 
             card.grid(
@@ -313,20 +344,23 @@ class HistoricoFinanceiroGUI(ctk.CTk):
             ctk.CTkLabel(
                 card,
                 text=titulo,
-                font=("Arial", 13)
+                font=("Arial", 13),
+                text_color="#A9B8CC"
             ).pack(pady=(15, 5))
 
             ctk.CTkLabel(
                 card,
                 text=valor,
-                font=("Arial", 19, "bold")
+                font=("Arial", 19, "bold"),
+                text_color="#F1F5F9"
             ).pack(pady=(5, 15))
 
         # Histórico das mensalidades
         titulo_historico = ctk.CTkLabel(
             self.resultados,
             text="Detalhamento das mensalidades",
-            font=("Arial", 19, "bold")
+            font=("Arial", 19, "bold"),
+            text_color="#F1F5F9"
         )
         titulo_historico.pack(anchor="w", padx=10, pady=(25, 10))
 
@@ -334,14 +368,18 @@ class HistoricoFinanceiroGUI(ctk.CTk):
 
             card = ctk.CTkFrame(
                 self.resultados,
-                corner_radius=10
+                fg_color="#1C2B40",
+                corner_radius=10,
+                border_width=1,
+                border_color="#2C405B"
             )
             card.pack(fill="x", padx=5, pady=6)
 
             ctk.CTkLabel(
                 card,
                 text=f"Referência: {mensalidade['referencia']:%m/%Y}",
-                font=("Arial", 15, "bold")
+                font=("Arial", 15, "bold"),
+                text_color="#F1F5F9"
             ).pack(anchor="w", padx=15, pady=(12, 5))
 
             ctk.CTkLabel(
@@ -350,19 +388,22 @@ class HistoricoFinanceiroGUI(ctk.CTk):
                     f"Vencimento: "
                     f"{self.formatar_data(mensalidade['vencimento'])}"
                 ),
-                font=("Arial", 13)
+                font=("Arial", 13),
+                text_color="#F1F5F9"
             ).pack(anchor="w", padx=15, pady=3)
 
             ctk.CTkLabel(
                 card,
                 text=f"Valor: {self.formatar_moeda(mensalidade['valor'])}",
-                font=("Arial", 13)
+                font=("Arial", 13),
+                text_color="#F1F5F9"
             ).pack(anchor="w", padx=15, pady=3)
 
             ctk.CTkLabel(
                 card,
                 text=f"Situação: {mensalidade['situacao']}",
-                font=("Arial", 13, "bold")
+                font=("Arial", 13, "bold"),
+                text_color="#F1F5F9"
             ).pack(anchor="w", padx=15, pady=3)
 
             if mensalidade["situacao"] == "Pago":
@@ -373,7 +414,8 @@ class HistoricoFinanceiroGUI(ctk.CTk):
                         "Data do pagamento: "
                         f"{self.formatar_data(mensalidade['data_pagamento'])}"
                     ),
-                    font=("Arial", 13)
+                    font=("Arial", 13),
+                    text_color="#F1F5F9"
                 ).pack(anchor="w", padx=15, pady=3)
 
                 ctk.CTkLabel(
@@ -382,7 +424,8 @@ class HistoricoFinanceiroGUI(ctk.CTk):
                         "Valor pago: "
                         f"{self.formatar_moeda(mensalidade['valor_pago'])}"
                     ),
-                    font=("Arial", 13)
+                    font=("Arial", 13),
+                    text_color="#F1F5F9"
                 ).pack(anchor="w", padx=15, pady=3)
 
                 ctk.CTkLabel(
@@ -391,7 +434,8 @@ class HistoricoFinanceiroGUI(ctk.CTk):
                         "Forma de pagamento: "
                         f"{mensalidade['forma_pagamento']}"
                     ),
-                    font=("Arial", 13)
+                    font=("Arial", 13),
+                    text_color="#F1F5F9"
                 ).pack(anchor="w", padx=15, pady=(3, 12))
 
             else:
@@ -400,7 +444,7 @@ class HistoricoFinanceiroGUI(ctk.CTk):
                     card,
                     text="Sem registro de pagamento.",
                     font=("Arial", 12),
-                    text_color="gray"
+                    text_color="#A9B8CC"
                 ).pack(anchor="w", padx=15, pady=(3, 12))
 
 
