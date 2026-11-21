@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 from tkinter import messagebox
 from datetime import datetime
@@ -15,7 +14,7 @@ from conexao import conectar
 
 
 # Configurações visuais
-ctk.set_appearance_mode("light")
+ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
 
@@ -25,26 +24,35 @@ class RelatoriosGUI(ctk.CTk):
         super().__init__()
 
         self.title("Relatórios Financeiros | Medeiros e Moreira")
-        self.geometry("850x600")
-        self.minsize(750, 500)
+        self.geometry("950x700")
+        self.minsize(800, 600)
+        self.configure(fg_color="#111827")
 
         # Cabeçalho
         titulo = ctk.CTkLabel(
             self,
             text="Relatório Financeiro Mensal",
-            font=("Arial", 26, "bold")
+            font=("Arial", 26, "bold"),
+            text_color="#F1F5F9"
         )
         titulo.pack(anchor="w", padx=30, pady=(30, 10))
 
         descricao = ctk.CTkLabel(
             self,
-            text="Consulte o resumo financeiro de um mês específico.",
-            font=("Arial", 14)
+            text="Consulte o resumo financeiro de um mês específico",
+            font=("Arial", 14),
+            text_color="#A9B8CC"
         )
         descricao.pack(anchor="w", padx=30, pady=(0, 25))
 
         # Filtros
-        frame_filtros = ctk.CTkFrame(self)
+        frame_filtros = ctk.CTkFrame(
+            self,
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
+        )
         frame_filtros.pack(fill="x", padx=30, pady=10)
 
         mes_atual = datetime.now().month
@@ -52,26 +60,38 @@ class RelatoriosGUI(ctk.CTk):
 
         ctk.CTkLabel(
             frame_filtros,
-            text="Mês:"
+            text="Mês:",
+            text_color="#F1F5F9"
         ).pack(side="left", padx=(20, 5), pady=20)
 
         self.mes = ctk.CTkEntry(
             frame_filtros,
             width=80,
-            placeholder_text="MM"
+            placeholder_text="MM",
+            height=38,
+            fg_color="#293F5C",
+            border_color="#2C405B",
+            text_color="#F1F5F9",
+            placeholder_text_color="#A9B8CC"
         )
         self.mes.pack(side="left", padx=5)
         self.mes.insert(0, f"{mes_atual:02d}")
 
         ctk.CTkLabel(
             frame_filtros,
-            text="Ano:"
+            text="Ano:",
+            text_color="#F1F5F9"
         ).pack(side="left", padx=(15, 5))
 
         self.ano = ctk.CTkEntry(
             frame_filtros,
             width=100,
-            placeholder_text="AAAA"
+            placeholder_text="AAAA",
+            height=38,
+            fg_color="#293F5C",
+            border_color="#2C405B",
+            text_color="#F1F5F9",
+            placeholder_text_color="#A9B8CC"
         )
         self.ano.pack(side="left", padx=5)
         self.ano.insert(0, str(ano_atual))
@@ -79,6 +99,11 @@ class RelatoriosGUI(ctk.CTk):
         botao = ctk.CTkButton(
             frame_filtros,
             text="Gerar relatório",
+            height=40,
+            fg_color="#3478C5",
+            hover_color="#438DDC",
+            text_color="#FFFFFF",
+            font=("Arial", 13, "bold"),
             command=self.gerar_relatorio
         )
         botao.pack(side="left", padx=20)
@@ -87,9 +112,11 @@ class RelatoriosGUI(ctk.CTk):
         # Área dos resultados com barra de rolagem
         self.resultados = ctk.CTkScrollableFrame(
             self,
-            fg_color="transparent",
-            scrollbar_button_color="#3B8ED0",
-            scrollbar_button_hover_color="#36719F"
+            fg_color="#111827",
+            scrollbar_fg_color="#111827",
+            scrollbar_button_color="#2C405B",
+            scrollbar_button_hover_color="#3478C5",
+            corner_radius=10
         )
 
         self.resultados.pack(
@@ -110,7 +137,8 @@ class RelatoriosGUI(ctk.CTk):
         mensagem = ctk.CTkLabel(
             self.resultados,
             text="Selecione o mês e o ano para gerar o relatório.",
-            font=("Arial", 16)
+            font=("Arial", 16),
+            text_color="#A9B8CC"
         )
         mensagem.pack(pady=40)
 
@@ -125,7 +153,10 @@ class RelatoriosGUI(ctk.CTk):
 
         card = ctk.CTkFrame(
             self.resultados,
-            corner_radius=12
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
         )
 
         card.grid(
@@ -139,14 +170,16 @@ class RelatoriosGUI(ctk.CTk):
         texto_titulo = ctk.CTkLabel(
             card,
             text=titulo,
-            font=("Arial", 14)
+            font=("Arial", 14),
+            text_color="#A9B8CC"
         )
         texto_titulo.pack(pady=(20, 10))
 
         texto_valor = ctk.CTkLabel(
             card,
             text=valor,
-            font=("Arial", 22, "bold")
+            font=("Arial", 22, "bold"),
+            text_color="#F1F5F9"
         )
         texto_valor.pack(pady=(0, 20))
 
@@ -298,7 +331,8 @@ class RelatoriosGUI(ctk.CTk):
         referencia = ctk.CTkLabel(
             self.resultados,
             text=f"Referência: {mes:02d}/{ano}",
-            font=("Arial", 18, "bold")
+            font=("Arial", 18, "bold"),
+            text_color="#F1F5F9"
         )
 
         referencia.grid(
@@ -330,7 +364,10 @@ class RelatoriosGUI(ctk.CTk):
         # Taxa de recebimento
         taxa_frame = ctk.CTkFrame(
             self.resultados,
-            corner_radius=12
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
         )
 
         taxa_frame.grid(
@@ -345,13 +382,15 @@ class RelatoriosGUI(ctk.CTk):
         ctk.CTkLabel(
             taxa_frame,
             text="Taxa de recebimento",
-            font=("Arial", 15)
+            font=("Arial", 15),
+            text_color="#A9B8CC"
         ).pack(pady=(15, 5))
 
         ctk.CTkLabel(
             taxa_frame,
             text=f"{taxa:.2f}%",
-            font=("Arial", 28, "bold")
+            font=("Arial", 28, "bold"),
+            text_color="#34D399"
         ).pack(pady=(0, 15))
 
 

@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -23,32 +22,64 @@ class RegistrarPagamento(ctk.CTkFrame):
 
         self.criar_tela()
 
+    
     def criar_tela(self):
 
+        FUNDO_CARTAO = "#1C2B40"
+        BORDA = "#2C405B"
+        TEXTO = "#F1F5F9"
+        SECUNDARIO = "#A9B8CC"
+        CAMPO = "#263B59"
+        AZUL = "#3478C5"
+        AZUL_HOVER = "#438DDC"
+
+        # Cabeçalho
         titulo = ctk.CTkLabel(
             self,
             text="Registrar Pagamento",
-            font=("Arial", 26, "bold")
+            font=("Arial", 26, "bold"),
+            text_color=TEXTO
         )
-        titulo.pack(anchor="w", pady=(10, 20))
+        titulo.pack(anchor="w", pady=(10, 5))
 
-        # CPF do cliente
-        ctk.CTkLabel(
+        descricao = ctk.CTkLabel(
             self,
-            text="CPF do cliente:",
-            font=("Arial", 14, "bold")
-        ).pack(anchor="w", pady=(5, 5))
+            text="Consulte as mensalidades pendentes e registre os pagamentos recebidos",
+            font=("Arial", 14),
+            text_color=SECUNDARIO
+        )
+        descricao.pack(anchor="w", pady=(0, 20))
+
+        # Cartão: localizar cliente
+        cartao_busca = ctk.CTkFrame(
+            self,
+            fg_color=FUNDO_CARTAO,
+            border_color=BORDA,
+            border_width=1,
+            corner_radius=12
+        )
+        cartao_busca.pack(fill="x", pady=10)
+
+        ctk.CTkLabel(
+            cartao_busca,
+            text="Localizar cliente",
+            font=("Arial", 16, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=20, pady=(18, 10))
 
         area_cpf = ctk.CTkFrame(
-            self,
+            cartao_busca,
             fg_color="transparent"
         )
-        area_cpf.pack(fill="x", pady=(0, 15))
+        area_cpf.pack(fill="x", padx=20, pady=(0, 20))
 
         self.cpf = ctk.CTkEntry(
             area_cpf,
             placeholder_text="Digite o CPF do cliente",
-            height=38
+            height=40,
+            fg_color=CAMPO,
+            border_color=BORDA,
+            text_color=TEXTO
         )
         self.cpf.pack(
             side="left",
@@ -60,86 +91,147 @@ class RegistrarPagamento(ctk.CTkFrame):
         ctk.CTkButton(
             area_cpf,
             text="Buscar mensalidades",
-            width=160,
-            height=38,
+            width=180,
+            height=40,
+            fg_color=AZUL,
+            hover_color=AZUL_HOVER,
             command=self.buscar_mensalidades
         ).pack(side="left")
 
-        # Dados do cliente
-        self.nome_cliente = ctk.CTkLabel(
+        # Cartão: mensalidade
+        cartao_mensalidade = ctk.CTkFrame(
             self,
-            text="Cliente: não selecionado",
-            font=("Arial", 15, "bold")
+            fg_color=FUNDO_CARTAO,
+            border_color=BORDA,
+            border_width=1,
+            corner_radius=12
         )
-        self.nome_cliente.pack(anchor="w", pady=10)
+        cartao_mensalidade.pack(fill="x", pady=10)
 
-        # Seleção da mensalidade
         ctk.CTkLabel(
-            self,
+            cartao_mensalidade,
+            text="Mensalidade selecionada",
+            font=("Arial", 16, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=20, pady=(18, 10))
+
+        self.nome_cliente = ctk.CTkLabel(
+            cartao_mensalidade,
+            text="Cliente: não selecionado",
+            font=("Arial", 14, "bold"),
+            text_color=SECUNDARIO
+        )
+        self.nome_cliente.pack(anchor="w", padx=20, pady=(0, 12))
+
+        ctk.CTkLabel(
+            cartao_mensalidade,
             text="Mensalidade disponível:",
-            font=("Arial", 14, "bold")
-        ).pack(anchor="w", pady=(10, 5))
+            font=("Arial", 13, "bold"),
+            text_color=SECUNDARIO
+        ).pack(anchor="w", padx=20, pady=(0, 5))
 
         self.selecao_mensalidade = ctk.CTkComboBox(
-            self,
+            cartao_mensalidade,
             values=["Busque um cliente primeiro"],
-            height=38,
+            height=40,
+            fg_color=CAMPO,
+            border_color=BORDA,
+            button_color=AZUL,
+            button_hover_color=AZUL_HOVER,
+            text_color=TEXTO,
+            dropdown_fg_color=FUNDO_CARTAO,
+            dropdown_hover_color=AZUL,
+            dropdown_text_color=TEXTO,
             command=self.exibir_detalhes
         )
-        self.selecao_mensalidade.pack(fill="x")
+        self.selecao_mensalidade.pack(fill="x", padx=20)
         self.selecao_mensalidade.set("Busque um cliente primeiro")
 
-        # Detalhes da mensalidade
         self.detalhes = ctk.CTkLabel(
-            self,
-            text="",
+            cartao_mensalidade,
+            text="Os detalhes da mensalidade aparecerão aqui.",
             font=("Arial", 14),
-            justify="left"
+            text_color=SECUNDARIO,
+            justify="left",
+            anchor="w"
         )
-        self.detalhes.pack(anchor="w", pady=15)
+        self.detalhes.pack(
+            fill="x",
+            padx=20,
+            pady=(15, 20)
+        )
 
-        # Data do pagamento
-        ctk.CTkLabel(
+        # Cartão: dados do recebimento
+        cartao_pagamento = ctk.CTkFrame(
             self,
-            text="Data do pagamento (AAAA-MM-DD):",
-            font=("Arial", 14, "bold")
-        ).pack(anchor="w", pady=(10, 5))
+            fg_color=FUNDO_CARTAO,
+            border_color=BORDA,
+            border_width=1,
+            corner_radius=12
+        )
+        cartao_pagamento.pack(fill="x", pady=10)
+
+        ctk.CTkLabel(
+            cartao_pagamento,
+            text="Dados do recebimento",
+            font=("Arial", 16, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=20, pady=(18, 15))
+
+        ctk.CTkLabel(
+            cartao_pagamento,
+            text="Data do pagamento (AAAA-MM-DD)",
+            font=("Arial", 13, "bold"),
+            text_color=SECUNDARIO
+        ).pack(anchor="w", padx=20, pady=(0, 5))
 
         self.data_pagamento = ctk.CTkEntry(
-            self,
-            placeholder_text="Ex.: 2026-11-18",
-            height=38
+            cartao_pagamento,
+            placeholder_text="Ex.: 2026-11-21",
+            height=40,
+            fg_color=CAMPO,
+            border_color=BORDA,
+            text_color=TEXTO
         )
-        self.data_pagamento.pack(fill="x")
+        self.data_pagamento.pack(fill="x", padx=20)
 
         self.data_pagamento.insert(
             0,
             date.today().strftime("%Y-%m-%d")
         )
 
-        # Forma de pagamento
         ctk.CTkLabel(
-            self,
-            text="Forma de pagamento:",
-            font=("Arial", 14, "bold")
-        ).pack(anchor="w", pady=(15, 5))
+            cartao_pagamento,
+            text="Forma de pagamento",
+            font=("Arial", 13, "bold"),
+            text_color=SECUNDARIO
+        ).pack(anchor="w", padx=20, pady=(15, 5))
 
         self.forma_pagamento = ctk.CTkComboBox(
-            self,
+            cartao_pagamento,
             values=["PIX", "Dinheiro", "Transferência"],
-            height=38
+            height=40,
+            fg_color=CAMPO,
+            border_color=BORDA,
+            button_color=AZUL,
+            button_hover_color=AZUL_HOVER,
+            text_color=TEXTO,
+            dropdown_fg_color=FUNDO_CARTAO,
+            dropdown_hover_color=AZUL,
+            dropdown_text_color=TEXTO
         )
-        self.forma_pagamento.pack(fill="x")
+        self.forma_pagamento.pack(fill="x", padx=20)
         self.forma_pagamento.set("PIX")
 
-        # Botão de confirmação
         ctk.CTkButton(
-            self,
+            cartao_pagamento,
             text="Registrar pagamento",
             height=45,
             font=("Arial", 15, "bold"),
+            fg_color=AZUL,
+            hover_color=AZUL_HOVER,
             command=self.registrar
-        ).pack(fill="x", pady=25)
+        ).pack(fill="x", padx=20, pady=20)
 
     def buscar_mensalidades(self):
 
@@ -428,21 +520,37 @@ class RegistrarPagamento(ctk.CTkFrame):
 
 
 # Execução independente para teste
+
 if __name__ == "__main__":
 
-    ctk.set_appearance_mode("light")
+    ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
 
     app = ctk.CTk()
     app.title("Medeiros e Moreira | Registrar pagamento")
-    app.geometry("750x700")
+    app.geometry("1000x750")
+    app.configure(fg_color="#111827")
 
-    tela = RegistrarPagamento(app)
+    area_rolagem = ctk.CTkScrollableFrame(
+        app,
+        fg_color="#111827",
+        scrollbar_button_color="#2C405B",
+        scrollbar_button_hover_color="#3478C5"
+    )
+    area_rolagem.pack(
+        fill="both",
+        expand=True,
+        padx=15,
+        pady=10
+    )
+
+    tela = RegistrarPagamento(area_rolagem)
     tela.pack(
         fill="both",
         expand=True,
-        padx=30,
-        pady=20
+        padx=15,
+        pady=15
     )
 
     app.mainloop()
+

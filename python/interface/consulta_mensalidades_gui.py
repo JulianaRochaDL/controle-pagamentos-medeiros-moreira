@@ -20,26 +20,55 @@ class ConsultaMensalidades(ctk.CTkFrame):
         self.criar_tela()
         self.consultar()
 
+    
     def criar_tela(self):
 
-        titulo = ctk.CTkLabel(
+        # Cabeçalho
+        ctk.CTkLabel(
             self,
             text="Consulta de Mensalidades",
-            font=("Arial", 26, "bold")
-        )
-        titulo.pack(anchor="w", pady=(10, 20))
+            font=("Arial", 26, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", pady=(10, 5))
 
-        # Área de filtros
-        filtros = ctk.CTkFrame(
+        ctk.CTkLabel(
             self,
+            text="Consulte pagamentos, vencimentos e situação das mensalidades",
+            font=("Arial", 14),
+            text_color="#A9B8CC"
+        ).pack(anchor="w", pady=(0, 20))
+
+        # Cartão de filtros
+        filtros_card = ctk.CTkFrame(
+            self,
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
+        )
+        filtros_card.pack(fill="x", pady=10)
+
+        ctk.CTkLabel(
+            filtros_card,
+            text="Filtrar mensalidades",
+            font=("Arial", 16, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", padx=18, pady=(15, 10))
+
+        filtros = ctk.CTkFrame(
+            filtros_card,
             fg_color="transparent"
         )
-        filtros.pack(fill="x", pady=10)
+        filtros.pack(fill="x", padx=18, pady=(0, 18))
 
         self.pesquisa = ctk.CTkEntry(
             filtros,
             placeholder_text="Pesquisar pelo nome do cliente...",
-            height=38
+            height=40,
+            fg_color="#263B59",
+            border_color="#2C405B",
+            text_color="#F1F5F9",
+            placeholder_text_color="#A9B8CC"
         )
         self.pesquisa.pack(
             side="left",
@@ -51,8 +80,16 @@ class ConsultaMensalidades(ctk.CTkFrame):
         self.filtro = ctk.CTkComboBox(
             filtros,
             values=["Todas", "Pago", "Pendente", "Vencido"],
-            width=140,
-            height=38
+            width=150,
+            height=40,
+            fg_color="#263B59",
+            border_color="#2C405B",
+            button_color="#3478C5",
+            button_hover_color="#438DDC",
+            text_color="#F1F5F9",
+            dropdown_fg_color="#1C2B40",
+            dropdown_hover_color="#263B59",
+            dropdown_text_color="#F1F5F9"
         )
         self.filtro.pack(side="left", padx=(0, 10))
         self.filtro.set("Todas")
@@ -60,7 +97,10 @@ class ConsultaMensalidades(ctk.CTkFrame):
         ctk.CTkButton(
             filtros,
             text="Pesquisar",
-            width=110,
+            width=115,
+            height=40,
+            fg_color="#3478C5",
+            hover_color="#438DDC",
             command=self.consultar
         ).pack(side="left")
 
@@ -68,28 +108,58 @@ class ConsultaMensalidades(ctk.CTkFrame):
             filtros,
             text="Limpar",
             width=90,
-            fg_color="gray",
-            hover_color="#555555",
+            height=40,
+            fg_color="#40536D",
+            hover_color="#526985",
             command=self.limpar
         ).pack(side="left", padx=(10, 0))
 
-        # Resumo dos resultados
-        self.resumo = ctk.CTkLabel(
+        # Cartão de resumo
+        resumo_card = ctk.CTkFrame(
             self,
-            text="",
-            font=("Arial", 13)
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
         )
-        self.resumo.pack(anchor="w", pady=10)
+        resumo_card.pack(fill="x", pady=15)
+
+        ctk.CTkLabel(
+            resumo_card,
+            text="Resumo dos resultados",
+            font=("Arial", 15, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", padx=18, pady=(12, 5))
+
+        self.resumo = ctk.CTkLabel(
+            resumo_card,
+            text="",
+            font=("Arial", 13),
+            text_color="#A9B8CC",
+            justify="left",
+            wraplength=1100
+        )
+        self.resumo.pack(anchor="w", padx=18, pady=(5, 15))
+
+        # Título da listagem
+        ctk.CTkLabel(
+            self,
+            text="Mensalidades encontradas",
+            font=("Arial", 17, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", pady=(10, 5))
 
         # Área de resultados
         self.resultados = ctk.CTkScrollableFrame(
             self,
-            label_text="Mensalidades encontradas"
+            fg_color="transparent",
+            scrollbar_button_color="#263B59",
+            scrollbar_button_hover_color="#3478C5"
         )
         self.resultados.pack(
             fill="both",
             expand=True,
-            pady=10
+            pady=(5, 15)
         )
 
     def consultar(self):
@@ -239,7 +309,10 @@ class ConsultaMensalidades(ctk.CTkFrame):
 
                 card = ctk.CTkFrame(
                     self.resultados,
-                    corner_radius=10
+                    fg_color="#1C2B40",
+                    corner_radius=10,
+                    border_width=1,
+                    border_color="#2C405B"
                 )
                 card.pack(
                     fill="x",
@@ -272,7 +345,8 @@ class ConsultaMensalidades(ctk.CTkFrame):
                     text=texto,
                     justify="left",
                     anchor="w",
-                    font=("Arial", 13)
+                    font=("Arial", 13),
+                    text_color="#F1F5F9"
                 ).pack(
                     fill="x",
                     padx=15,
@@ -311,19 +385,33 @@ class ConsultaMensalidades(ctk.CTkFrame):
 # Execução independente para teste
 if __name__ == "__main__":
 
-    ctk.set_appearance_mode("light")
+    ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
 
     app = ctk.CTk()
     app.title("Medeiros e Moreira | Consulta de mensalidades")
     app.geometry("1100x700")
+    app.configure(fg_color="#111827")
 
-    tela = ConsultaMensalidades(app)
+    area_externa = ctk.CTkScrollableFrame(
+        app,
+        fg_color="#111827",
+        scrollbar_button_color="#263B59",
+        scrollbar_button_hover_color="#3478C5"
+    )
+    area_externa.pack(
+        fill="both",
+        expand=True,
+        padx=10,
+        pady=5
+    )
+
+    tela = ConsultaMensalidades(area_externa)
     tela.pack(
         fill="both",
         expand=True,
-        padx=25,
-        pady=20
+        padx=15,
+        pady=15
     )
 
     app.mainloop()

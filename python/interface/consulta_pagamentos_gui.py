@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -13,109 +12,195 @@ from datetime import datetime, date
 from conexao import conectar
 
 
-class ConsultaPagamentos(ctk.CTkFrame):
+class ConsultaPagamentos(ctk.CTkScrollableFrame):
 
     def __init__(self, master):
-        super().__init__(master, fg_color="transparent")
+        super().__init__(
+            master,
+            fg_color="transparent",
+            scrollbar_button_color="#2C405B",
+            scrollbar_button_hover_color="#3478C5"
+        )
 
         self.criar_tela()
 
     def criar_tela(self):
 
+        FUNDO_CARD = "#1C2B40"
+        BORDA = "#2C405B"
+        TEXTO = "#F1F5F9"
+        SECUNDARIO = "#A9B8CC"
+        AZUL = "#3478C5"
+        AZUL_HOVER = "#438DDC"
+
         titulo = ctk.CTkLabel(
             self,
             text="Consulta de Pagamentos",
-            font=("Arial", 26, "bold")
+            font=("Arial", 26, "bold"),
+            text_color=TEXTO
         )
-        titulo.pack(anchor="w", pady=(10, 20))
+        titulo.pack(anchor="w", pady=(10, 5))
 
-        # Filtros de período
-        filtros = ctk.CTkFrame(
+        subtitulo = ctk.CTkLabel(
             self,
+            text="Consulte os recebimentos realizados em determinado período",
+            font=("Arial", 13),
+            text_color=SECUNDARIO
+        )
+        subtitulo.pack(anchor="w", pady=(0, 20))
+
+        # Card de filtros
+        card_filtros = ctk.CTkFrame(
+            self,
+            fg_color=FUNDO_CARD,
+            corner_radius=12,
+            border_width=1,
+            border_color=BORDA
+        )
+        card_filtros.pack(fill="x", pady=10)
+
+        ctk.CTkLabel(
+            card_filtros,
+            text="Filtrar pagamentos por período",
+            font=("Arial", 15, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=18, pady=(15, 10))
+
+        filtros = ctk.CTkFrame(
+            card_filtros,
             fg_color="transparent"
         )
-        filtros.pack(fill="x", pady=10)
+        filtros.pack(fill="x", padx=15, pady=(0, 15))
+
+        filtros.grid_columnconfigure((0, 1), weight=1)
 
         ctk.CTkLabel(
             filtros,
-            text="Data inicial (AAAA-MM-DD):"
+            text="Data inicial (AAAA-MM-DD):",
+            text_color=SECUNDARIO
         ).grid(row=0, column=0, sticky="w", padx=5)
 
         ctk.CTkLabel(
             filtros,
-            text="Data final (AAAA-MM-DD):"
+            text="Data final (AAAA-MM-DD):",
+            text_color=SECUNDARIO
         ).grid(row=0, column=1, sticky="w", padx=5)
 
         self.data_inicial = ctk.CTkEntry(
             filtros,
             placeholder_text="2026-11-01",
-            width=180,
-            height=38
+            height=40,
+            fg_color="#293F5D",
+            border_color=BORDA,
+            text_color=TEXTO
         )
         self.data_inicial.grid(
-            row=1,
-            column=0,
-            padx=5,
-            pady=5
+            row=1, column=0,
+            sticky="ew",
+            padx=5, pady=7
         )
 
         self.data_final = ctk.CTkEntry(
             filtros,
             placeholder_text="2026-11-30",
-            width=180,
-            height=38
+            height=40,
+            fg_color="#293F5D",
+            border_color=BORDA,
+            text_color=TEXTO
         )
         self.data_final.grid(
-            row=1,
-            column=1,
+            row=1, column=1,
+            sticky="ew",
+            padx=5, pady=7
+        )
+
+        botoes = ctk.CTkFrame(
+            filtros,
+            fg_color="transparent"
+        )
+        botoes.grid(
+            row=2, column=0,
+            columnspan=2,
+            sticky="w",
             padx=5,
-            pady=5
+            pady=(8, 0)
         )
 
         ctk.CTkButton(
-            filtros,
+            botoes,
             text="Consultar",
-            width=120,
+            width=130,
             height=38,
+            fg_color=AZUL,
+            hover_color=AZUL_HOVER,
             command=self.consultar
-        ).grid(
-            row=1,
-            column=2,
-            padx=10,
-            pady=5
-        )
+        ).pack(side="left", padx=(0, 10))
 
         ctk.CTkButton(
-            filtros,
+            botoes,
             text="Limpar",
             width=100,
             height=38,
-            fg_color="gray",
-            hover_color="#555555",
+            fg_color="#405570",
+            hover_color="#526A87",
             command=self.limpar
-        ).grid(
-            row=1,
-            column=3,
-            padx=5,
-            pady=5
-        )
+        ).pack(side="left")
 
-        # Resumo financeiro
-        self.resumo = ctk.CTkLabel(
+        # Card de resumo financeiro
+        card_resumo = ctk.CTkFrame(
             self,
-            text="Informe o período para consultar os pagamentos.",
-            font=("Arial", 14, "bold")
+            fg_color=FUNDO_CARD,
+            corner_radius=12,
+            border_width=1,
+            border_color=BORDA
         )
-        self.resumo.pack(anchor="w", pady=15)
+        card_resumo.pack(fill="x", pady=10)
 
-        # Área dos resultados
+        ctk.CTkLabel(
+            card_resumo,
+            text="Resumo dos recebimentos",
+            font=("Arial", 15, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=18, pady=(15, 5))
+
+        self.resumo = ctk.CTkLabel(
+            card_resumo,
+            text="Informe o período para consultar os pagamentos.",
+            font=("Arial", 13),
+            text_color=SECUNDARIO
+        )
+        self.resumo.pack(anchor="w", padx=18, pady=(5, 15))
+
+        
+        # Card do título dos resultados
+        card_titulo = ctk.CTkFrame(
+            self,
+            fg_color=FUNDO_CARD,
+            corner_radius=12,
+            border_width=1,
+            border_color=BORDA
+        )
+        card_titulo.pack(fill="x", pady=(10, 5))
+
+        ctk.CTkLabel(
+            card_titulo,
+            text="Pagamentos encontrados",
+            font=("Arial", 15, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=18, pady=15)
+
+        # Área rolável dos resultados
         self.resultados = ctk.CTkScrollableFrame(
             self,
-            label_text="Pagamentos encontrados"
+            fg_color="transparent",
+            scrollbar_button_color="#293F5D",
+            scrollbar_button_hover_color=AZUL
         )
+        self.resultados.configure(height=350)
+
         self.resultados.pack(
-            fill="both",
-            expand=True,
+            fill="x",
+            expand=False,
             pady=10
         )
 
@@ -232,7 +317,10 @@ class ConsultaPagamentos(ctk.CTkFrame):
 
                 card = ctk.CTkFrame(
                     self.resultados,
-                    corner_radius=10
+                    fg_color="#1C2B40",
+                    corner_radius=10,
+                    border_width=1,
+                    border_color="#2C405B"
                 )
                 card.pack(
                     fill="x",
@@ -257,7 +345,8 @@ class ConsultaPagamentos(ctk.CTkFrame):
                     text=texto,
                     justify="left",
                     anchor="w",
-                    font=("Arial", 13)
+                    font=("Arial", 13),
+                    text_color="#F1F5F9"
                 ).pack(
                     fill="x",
                     padx=15,
@@ -302,10 +391,11 @@ class ConsultaPagamentos(ctk.CTkFrame):
 # Execução independente para teste
 if __name__ == "__main__":
 
-    ctk.set_appearance_mode("light")
+    ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
 
     app = ctk.CTk()
+    app.configure(fg_color="#111827")
     app.title("Medeiros e Moreira | Consulta de pagamentos")
     app.geometry("1100x700")
 

@@ -40,7 +40,7 @@ class ConsultaClientes(ctk.CTkScrollableFrame):
 
         subtitulo = ctk.CTkLabel(
             self,
-            text="Pesquise, consulte e acompanhe os clientes cadastrados.",
+            text="Pesquise, consulte e acompanhe os clientes cadastrados",
             font=("Arial", 14),
             text_color=SECUNDARIA
         )

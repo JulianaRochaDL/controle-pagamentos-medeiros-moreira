@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -12,41 +11,70 @@ from tkinter import messagebox
 from conexao import conectar
 
 
-class ConsultaInadimplentes(ctk.CTkFrame):
+class ConsultaInadimplentes(ctk.CTkScrollableFrame):
 
     def __init__(self, master):
-        super().__init__(master, fg_color="transparent")
+        super().__init__(
+            master,
+            fg_color="#111827",
+            scrollbar_fg_color="#111827",
+            scrollbar_button_color="#2C405B",
+            scrollbar_button_hover_color="#3478C5"
+        )
 
         self.criar_tela()
         self.consultar()
 
+
     def criar_tela(self):
 
+        # Cabeçalho
         titulo = ctk.CTkLabel(
             self,
             text="Clientes Inadimplentes",
-            font=("Arial", 26, "bold")
+            font=("Arial", 26, "bold"),
+            text_color="#F1F5F9"
         )
         titulo.pack(anchor="w", pady=(10, 5))
 
         descricao = ctk.CTkLabel(
             self,
-            text="Clientes com mensalidades vencidas e ainda não pagas.",
-            font=("Arial", 13)
+            text="Clientes com mensalidades vencidas e ainda não pagas",
+            font=("Arial", 13),
+            text_color="#A9B8CC"
         )
-        descricao.pack(anchor="w", pady=(0, 15))
+        descricao.pack(anchor="w", pady=(0, 20))
 
-        # Área de busca
+        # Cartão de pesquisa
         busca = ctk.CTkFrame(
             self,
-            fg_color="transparent"
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
         )
         busca.pack(fill="x", pady=10)
 
-        self.pesquisa = ctk.CTkEntry(
+        ctk.CTkLabel(
             busca,
+            text="Localizar clientes",
+            font=("Arial", 15, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", padx=18, pady=(15, 8))
+
+        linha_busca = ctk.CTkFrame(
+            busca,
+            fg_color="transparent"
+        )
+        linha_busca.pack(fill="x", padx=18, pady=(0, 15))
+
+        self.pesquisa = ctk.CTkEntry(
+            linha_busca,
             placeholder_text="Buscar por nome, CPF ou telefone...",
-            height=38
+            height=40,
+            fg_color="#293F5C",
+            border_color="#2C405B",
+            text_color="#F1F5F9"
         )
         self.pesquisa.pack(
             side="left",
@@ -56,48 +84,93 @@ class ConsultaInadimplentes(ctk.CTkFrame):
         )
 
         ctk.CTkButton(
-            busca,
+            linha_busca,
             text="Pesquisar",
             width=110,
-            height=38,
+            height=40,
+            fg_color="#3478C5",
+            hover_color="#438DDC",
             command=self.consultar
         ).pack(side="left")
 
         ctk.CTkButton(
-            busca,
+            linha_busca,
             text="Limpar",
             width=90,
-            height=38,
-            fg_color="gray",
-            hover_color="#555555",
+            height=40,
+            fg_color="#405671",
+            hover_color="#526B89",
             command=self.limpar
         ).pack(side="left", padx=(10, 0))
 
-        # Resumo geral
-        self.resumo = ctk.CTkLabel(
+        # Cartão de resumo
+        resumo_card = ctk.CTkFrame(
             self,
-            text="",
-            font=("Arial", 14, "bold")
+            fg_color="#1C2B40",
+            corner_radius=12,
+            border_width=1,
+            border_color="#2C405B"
         )
-        self.resumo.pack(anchor="w", pady=10)
+        resumo_card.pack(fill="x", pady=10)
 
-        # Resultados
+        ctk.CTkLabel(
+            resumo_card,
+            text="Resumo da inadimplência",
+            font=("Arial", 15, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", padx=18, pady=(15, 5))
+
+        self.resumo = ctk.CTkLabel(
+            resumo_card,
+            text="",
+            font=("Arial", 13),
+            text_color="#A9B8CC",
+            justify="left"
+        )
+        self.resumo.pack(anchor="w", padx=18, pady=(5, 15))
+
+        # Cabeçalho dos resultados
+        resultados_titulo = ctk.CTkFrame(
+            self,
+            fg_color="#1C2B40",
+            corner_radius=10,
+            border_width=1,
+            border_color="#2C405B"
+        )
+        resultados_titulo.pack(fill="x", pady=(10, 0))
+
+        ctk.CTkLabel(
+            resultados_titulo,
+            text="Relatório de inadimplência",
+            font=("Arial", 15, "bold"),
+            text_color="#F1F5F9"
+        ).pack(anchor="w", padx=18, pady=15)
+
+        # Lista de resultados com rolagem própria
         self.resultados = ctk.CTkScrollableFrame(
             self,
-            label_text="Relatório de inadimplência"
+            height=350,
+            fg_color="#111827",
+            scrollbar_fg_color="#111827",
+            scrollbar_button_color="#2C405B",
+            scrollbar_button_hover_color="#3478C5",
+            corner_radius=10
         )
         self.resultados.pack(
-            fill="both",
-            expand=True,
+            fill="x",
+            expand=False,
             pady=10
         )
 
+        # Botão de atualização
         ctk.CTkButton(
             self,
             text="Atualizar consulta",
-            height=40,
+            height=42,
+            fg_color="#3478C5",
+            hover_color="#438DDC",
             command=self.consultar
-        ).pack(fill="x", pady=10)
+        ).pack(fill="x", pady=(5, 15))
 
     def consultar(self):
 
@@ -220,7 +293,10 @@ class ConsultaInadimplentes(ctk.CTkFrame):
 
                 card = ctk.CTkFrame(
                     self.resultados,
-                    corner_radius=10
+                    fg_color="#1C2B40",
+                    corner_radius=10,
+                    border_width=1,
+                    border_color="#2C405B"
                 )
                 card.pack(
                     fill="x",
@@ -287,7 +363,7 @@ class ConsultaInadimplentes(ctk.CTkFrame):
                         f"R$ {cliente['total_devedor']:.2f}"
                     ),
                     font=("Arial", 15, "bold"),
-                    text_color="#C0392B"
+                    text_color="#F87171"
                 ).pack(
                     anchor="w",
                     padx=15,
@@ -324,10 +400,11 @@ class ConsultaInadimplentes(ctk.CTkFrame):
 
 if __name__ == "__main__":
 
-    ctk.set_appearance_mode("light")
+    ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
 
     app = ctk.CTk()
+    app.configure(fg_color="#111827")
     app.title("Medeiros e Moreira | Inadimplentes")
     app.geometry("1100x700")
 

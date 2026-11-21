@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 import mysql.connector
 
@@ -7,30 +6,75 @@ from conexao import conectar
 from clientes import validar_cpf
 
 
-class StatusCliente(ctk.CTkFrame):
+class StatusCliente(ctk.CTkScrollableFrame):
 
     def __init__(self, master):
-        super().__init__(master, fg_color="transparent")
+        super().__init__(
+            master,
+            fg_color="#111827",
+            scrollbar_button_color="#263B59",
+            scrollbar_button_hover_color="#3478C5"
+        )
 
         self.cliente = None
         self.criar_tela()
 
     def criar_tela(self):
 
-        titulo = ctk.CTkLabel(
+        CARTAO = "#1C2B40"
+        BORDA = "#2C405B"
+        CAMPO = "#263B59"
+        AZUL = "#3478C5"
+        AZUL_HOVER = "#438DDC"
+        TEXTO = "#F1F5F9"
+        SECUNDARIA = "#A9B8CC"
+
+        # Título
+        ctk.CTkLabel(
             self,
             text="Inativar / Reativar Cliente",
-            font=("Arial", 26, "bold")
-        )
-        titulo.pack(anchor="w", pady=(10, 25))
+            font=("Arial", 26, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", pady=(10, 5))
 
-        pesquisa = ctk.CTkFrame(self, fg_color="transparent")
-        pesquisa.pack(fill="x", pady=10)
+        ctk.CTkLabel(
+            self,
+            text="Consulte um cliente e altere sua situação cadastral",
+            font=("Arial", 14),
+            text_color=SECUNDARIA
+        ).pack(anchor="w", pady=(0, 20))
+
+        # Cartão de pesquisa
+        pesquisa_card = ctk.CTkFrame(
+            self,
+            fg_color=CARTAO,
+            corner_radius=14,
+            border_width=1,
+            border_color=BORDA
+        )
+        pesquisa_card.pack(fill="x", pady=(0, 20))
+
+        ctk.CTkLabel(
+            pesquisa_card,
+            text="Localizar cliente",
+            font=("Arial", 16, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=20, pady=(18, 10))
+
+        pesquisa = ctk.CTkFrame(
+            pesquisa_card,
+            fg_color="transparent"
+        )
+        pesquisa.pack(fill="x", padx=20, pady=(0, 18))
 
         self.campo_cpf = ctk.CTkEntry(
             pesquisa,
             placeholder_text="Digite o CPF do cliente",
-            height=40
+            height=40,
+            fg_color=CAMPO,
+            border_color=BORDA,
+            text_color=TEXTO,
+            placeholder_text_color=SECUNDARIA
         )
         self.campo_cpf.pack(
             side="left",
@@ -42,33 +86,68 @@ class StatusCliente(ctk.CTkFrame):
         ctk.CTkButton(
             pesquisa,
             text="Buscar cliente",
+            width=150,
             height=40,
+            fg_color=AZUL,
+            hover_color=AZUL_HOVER,
+            corner_radius=8,
+            font=("Arial", 13, "bold"),
             command=self.buscar_cliente
         ).pack(side="left")
 
+        # Cartão de informações
         self.dados_frame = ctk.CTkFrame(
             self,
-            corner_radius=10
+            fg_color=CARTAO,
+            corner_radius=14,
+            border_width=1,
+            border_color=BORDA
         )
-        self.dados_frame.pack(fill="x", pady=25)
+        self.dados_frame.pack(fill="x", pady=(0, 18))
+
+        ctk.CTkLabel(
+            self.dados_frame,
+            text="Informações do cliente",
+            font=("Arial", 16, "bold"),
+            text_color=TEXTO
+        ).pack(anchor="w", padx=20, pady=(18, 10))
 
         self.info = ctk.CTkLabel(
             self.dados_frame,
             text="Pesquise um cliente para visualizar seus dados.",
-            font=("Arial", 15),
-            justify="left"
+            font=("Arial", 14),
+            text_color=SECUNDARIA,
+            justify="left",
+            anchor="w"
         )
-        self.info.pack(anchor="w", padx=20, pady=25)
+        self.info.pack(
+            fill="x",
+            padx=20,
+            pady=(5, 20)
+        )
+
+        # Botão de alteração
+        botoes = ctk.CTkFrame(
+            self,
+            fg_color="transparent"
+        )
+        botoes.pack(anchor="w", pady=5)
 
         self.botao_status = ctk.CTkButton(
-            self,
+            botoes,
             text="Inativar cliente",
             height=42,
             width=200,
+            corner_radius=8,
+            font=("Arial", 13, "bold"),
+            text_color="#FFFFFF",
+            text_color_disabled="#A9B8CC",
+            fg_color="#C0392B",
+            hover_color="#922B21",
             command=self.alterar_status,
             state="disabled"
         )
-        self.botao_status.pack(anchor="w", pady=10)
+        self.botao_status.pack(side="left")
 
     def buscar_cliente(self):
 
@@ -228,14 +307,15 @@ class StatusCliente(ctk.CTkFrame):
 
 if __name__ == "__main__":
 
-    ctk.set_appearance_mode("light")
+    ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
 
     app = ctk.CTk()
     app.title("Medeiros e Moreira | Situação do cliente")
     app.geometry("900x550")
+    app.configure(fg_color="#111827")
 
     tela = StatusCliente(app)
-    tela.pack(fill="both", expand=True, padx=30, pady=20)
+    tela.pack(fill="both", expand=True, padx=25, pady=20)
 
     app.mainloop()

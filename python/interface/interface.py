@@ -98,8 +98,9 @@ class SistemaGestao(ctk.CTk):
             self,
             corner_radius=0,
             fg_color=FUNDO,
-            scrollbar_button_color=MENU_HOVER,
-            scrollbar_button_hover_color=AZUL
+            scrollbar_fg_color="#111827",
+            scrollbar_button_color="#2C405B",
+            scrollbar_button_hover_color="#3478C5"
         )
 
         self.area_principal.pack(
