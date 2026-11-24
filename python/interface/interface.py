@@ -1,6 +1,8 @@
 import customtkinter as ctk
 import subprocess
 import sys
+import os
+import runpy
 from pathlib import Path
 from tkinter import messagebox
 
@@ -540,9 +542,20 @@ class SistemaGestao(ctk.CTk):
                 )
                 return
 
+            
             # Abre a tela correspondente
+            if getattr(sys, "frozen", False):
+                comando = [sys.executable, "--tela", modulo]
+            else:
+                comando = [
+                    sys.executable,
+                    str(Path(__file__).resolve()),
+                    "--tela",
+                    modulo
+                ]
+
             processo = subprocess.Popen(
-                [sys.executable, "-m", modulo],
+                comando,
                 cwd=str(PASTA_PYTHON)
             )
 
@@ -559,5 +572,13 @@ class SistemaGestao(ctk.CTk):
 
 if __name__ == "__main__":
 
-    app = SistemaGestao()
-    app.mainloop()
+    if len(sys.argv) >= 3 and sys.argv[1] == "--tela":
+
+        modulo = sys.argv[2]
+
+        runpy.run_module(modulo, run_name="__main__")
+
+    else:
+
+        app = SistemaGestao()
+        app.mainloop()

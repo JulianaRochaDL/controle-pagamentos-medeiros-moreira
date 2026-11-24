@@ -1,12 +1,18 @@
 import os
+import sys
 from pathlib import Path
 
 import mysql.connector
 from dotenv import load_dotenv
 
 
-# Localiza o arquivo .env dentro da pasta python
-caminho_env = Path(__file__).resolve().parent / ".env"
+# Localiza o arquivo .env
+if getattr(sys, "frozen", False):
+    PASTA_BASE = Path(sys.executable).resolve().parent
+else:
+    PASTA_BASE = Path(__file__).resolve().parent
+
+caminho_env = PASTA_BASE / ".env"
 
 load_dotenv(caminho_env)
 
