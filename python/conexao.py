@@ -1,10 +1,8 @@
 import os
 import sys
 from pathlib import Path
-
 import mysql.connector
 from dotenv import load_dotenv
-
 
 # Localiza o arquivo .env
 if getattr(sys, "frozen", False):
