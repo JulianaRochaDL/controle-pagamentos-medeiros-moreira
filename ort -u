@@ -1,0 +1,14 @@
+[33m1809331[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge branch 'main' of https://github.com/JulianaRochaDL/controle-pagamentos-medeiros-moreira
+[33m533ea52[m Remove arquivo temporário do VS Code
+[33m3d257d8[m Add README.md for MM Gestão Financeira project
+[33m5b2070e[m Update conexao.py
+[33me2f5639[m[33m ([m[1;33mtag: [m[1;33mv1.0.0[m[33m)[m Executável
+[33m7c79f27[m Atualizando interfaces
+[33mc92009d[m Atualizando interfaces
+[33m8456282[m Melhorias na interface
+[33m153e3b8[m Update estrutura.sql
+[33m2be5d2e[m Atualização de interface
+[33md2df2bc[m implementação de mais outras telas da interface
+[33m0e06723[m Update requirements.txt
+[33md3964c1[m Primeira versão do sistema de controle de pagamentos
+[33m6839965[m Initial commit
