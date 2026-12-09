@@ -182,6 +182,32 @@ A implementação permitiu centralizar o controle de clientes, mensalidades e pa
 - Expansão dos recursos de relatórios e visualização de dados.
 - Aprimoramento dos mecanismos de backup e segurança.
 
+## Demonstração do Sistema
+
+As imagens abaixo apresentam as principais funcionalidades
+do MM Gestão Financeira.
+
+*As informações exibidas são fictícias e utilizadas
+exclusivamente para demonstração.*
+
+### Painel de Controle
+<img width="1365" height="720" alt="Painel de controle" src="https://github.com/user-attachments/assets/75ad1480-3ba6-4b0c-827f-76629ae4cce9" />
+
+### Cadastro de Clientes
+<img width="1364" height="710" alt="Cadastro de clientes" src="https://github.com/user-attachments/assets/218c4512-b565-40b7-b60f-e666ba1e5e90" />
+
+### Consulta de Mensalidades
+<img width="1365" height="705" alt="Consulta de mensalidades" src="https://github.com/user-attachments/assets/b633a9f8-51dd-4bf4-ba47-316faec8717d" />
+
+### Registro de Pagamentos
+<img width="1321" height="634" alt="registro de pagamentos" src="https://github.com/user-attachments/assets/a53f0b96-63ea-4aac-a2cd-adf47a9f64d2" />
+
+### Controle de Inadimplência
+<img width="1364" height="713" alt="inadimplentes" src="https://github.com/user-attachments/assets/c8c50cb9-54bc-46b0-a25b-75a13461c079" />
+
+### Relatórios Financeiros
+<img width="1365" height="713" alt="relatório financeiro" src="https://github.com/user-attachments/assets/f3598f29-7ba5-4e97-b701-c9b926382bb2" />
+
 ## Autoria
 
 Projeto desenvolvido individualmente por **Juliana Rocha**, contemplando modelagem de banco de dados, desenvolvimento da aplicação, integração com MySQL, implementação das funcionalidades e preparação da versão executável.
