@@ -20,3 +20,12 @@ database/backup*.sql
 # Arquivos temporários
 *.log
 .DS_Store
+
+# Arquivos de banco de dados locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups adicionais
+*.bak
+*.backup
